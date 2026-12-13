@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Dams Come Down | Thomas Favreau, GIS Portfolio</title>
+<meta name="description" content="A national look at U.S. dam removal by state and decade, built in R.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Thomas Favreau &middot; GIS &amp; Geovisualization</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="bio.html">Bio</a><a href="index.html#work">Work</a></nav>
+</div></header>
+<main>
+<h1>Where Dams Come Down: A National Look at Dam Removal in the United States</h1>
+<p class="meta"><span>Project 2: GeoViz Investigation</span><span>December 2026, Fall semester</span><span>GES 4070/5070 Geovisualization</span></p>
+<p class="lede">America built tens of thousands of dams. Now it is taking some of them out. How has dam removal changed over time, and which states have removed the largest share of their dams?</p>
+
+<!-- Collaboration: this project began with a partner and became an individual project. If the course expects a cross-reference, add a one-line note here. -->
+
+<h2>About this project</h2>
+<p>This is an individual project. I compared two national datasets: the <strong>National Inventory of Dams</strong> (U.S. Army Corps of Engineers), which lists dams that still stand, and the <strong>American Rivers Dam Removal Database</strong>, which records dams that have been removed. I cleaned, counted and mapped everything in R, and the full code is public so anyone can reproduce it.</p>
+<ul class="tools"><li>R</li><li>tidyverse</li><li>janitor</li><li>sf</li><li>tigris</li><li>ggplot2</li><li>magick (timelapse)</li><li>GitHub</li></ul>
+<p><a href="https://github.com/tawmsf/NationalDams">View the code and data on GitHub</a></p>
+
+<h2>Removals are speeding up</h2>
+<p>Counting main dams only, the data show 91,666 standing dams and 2,338 recorded removals. Removals per decade rose from 12 in the 1950s to 190 in the 1990s, 474 in the 2000s and 865 in the 2010s. The 2020s already have 524, with several years to go.</p>
+<figure><img src="assets/dams/dams_timelapse.gif" alt="Animated map of standing dams in blue and removed dams in red from 1850 to 2026" loading="lazy"><figcaption>Timelapse, 1850-2026: standing dams (blue) and removed dams (red). Sources: USACE National Inventory of Dams; American Rivers Dam Removal Database v14.</figcaption></figure>
+<figure><img src="assets/dams/dams_built_vs_removed_by_decade.png" alt="Two bar charts: dams removed per decade and standing dams by decade completed" loading="lazy"><figcaption>Top: removals per decade. Bottom: standing dams by decade completed. The two panels measure different events and use different scales, so they are not a running total.</figcaption></figure>
+
+<h2>Which states remove the most?</h2>
+<p>Pennsylvania has removed the largest share of its recorded dams at 22.3%, followed by Hawaii (17.9%), Vermont (17.2%), Wisconsin (15.1%) and California (11.7%). Pennsylvania (425), California (191) and Wisconsin (173) have the most removals in raw numbers.</p>
+<figure><img src="assets/dams/map_pct_removed.png" alt="US state map shaded by percent of dams removed" loading="lazy"><figcaption>Dams removed as a share of all dams ever recorded (standing plus removed), by state. DC is left blank because the NID lists no dams there.</figcaption></figure>
+
+<h2>Four state spotlights</h2>
+<p>To see the pattern inside states, I mapped each removal by the year it happened, over the dams that still stand (small blue dots). Pennsylvania, California and Wisconsin have the most removals; Oregon is shown for comparison with the West.</p>
+<div class="pair">
+<figure><img src="assets/dams/spot_PA_map.png" alt="Pennsylvania map of removed and standing dams" loading="lazy"><figcaption>Pennsylvania: 425 removed, 1,479 standing.</figcaption></figure>
+<figure><img src="assets/dams/spot_PA_years.png" alt="Pennsylvania removals per year" loading="lazy"><figcaption>Pennsylvania removals per year.</figcaption></figure>
+<figure><img src="assets/dams/spot_WI_map.png" alt="Wisconsin map of removed and standing dams" loading="lazy"><figcaption>Wisconsin: 173 removed, 969 standing.</figcaption></figure>
+<figure><img src="assets/dams/spot_WI_years.png" alt="Wisconsin removals per year" loading="lazy"><figcaption>Wisconsin removals per year.</figcaption></figure>
+<figure><img src="assets/dams/spot_CA_map.png" alt="California map of removed and standing dams" loading="lazy"><figcaption>California: 191 removed, 1,436 standing.</figcaption></figure>
+<figure><img src="assets/dams/spot_CA_years.png" alt="California removals per year" loading="lazy"><figcaption>California removals per year.</figcaption></figure>
+<figure><img src="assets/dams/spot_OR_map.png" alt="Oregon map of removed and standing dams" loading="lazy"><figcaption>Oregon: 99 removed, 857 standing.</figcaption></figure>
+<figure><img src="assets/dams/spot_OR_years.png" alt="Oregon removals per year" loading="lazy"><figcaption>Oregon removals per year; nearly all fall after the mid-1990s.</figcaption></figure>
+</div>
+
+<h2>Limits of the data</h2>
+<ul>
+<li>The two datasets barely overlap (149 of 549 American Rivers records with an NID ID appear in the NID), so I compared them side by side instead of joining them.</li>
+<li>The NID lists only dams that still stand, so dams removed or failed long ago are missing from early decades. About 19,000 standing dams have no completion year.</li>
+<li>American Rivers records only removals that were reported to it, so a low count may reflect reporting and not fewer removals.</li>
+</ul>
+
+<h2>How AI was used</h2>
+<p>This project used LLM assistance, which Dr. Yin approved for analysis and visualization. I directed the work, ran all the code, checked the output, and downloaded and cited the data myself. The AI helped draft and debug the R scripts and cross-check the counting logic. The full log is in the <a href="https://github.com/tawmsf/NationalDams#ai-use">repository README</a>.</p>
+
+<p class="meta">Data: U.S. Army Corps of Engineers, National Inventory of Dams (updated Nov 30, 2026); American Rivers Dam Removal Database v14, <a href="https://doi.org/10.6084/m9.figshare.5234068">doi.org/10.6084/m9.figshare.5234068</a> (CC BY 4.0).</p>
+
+</main>
+<footer class="site">Thomas Favreau &middot; University of Colorado Colorado Springs (UCCS), Geography &amp; Environmental Studies<br>
+Digital portfolio for GES 4070/5070 Geovisualization, Fall 2026 &middot; Instructor: Dr. Fuzhen Yin</footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clusters to Regression to Local Models | Thomas Favreau, GIS Portfolio</title>
+<meta name="description" content="LISA, OLS and GWR applied to North Carolina Medicaid data in ArcGIS Pro.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Thomas Favreau &middot; GIS &amp; Geovisualization</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="bio.html">Bio</a><a href="index.html#work">Work</a></nav>
+</div></header>
+<main>
+<h1>From Clusters to Regression to Local Models: North Carolina Medicaid Data</h1>
+<p class="meta"><span>GES 4080 Labs 5–8</span><span>Fall 2026</span><span>GES 4080 Spatial Statistics</span></p>
+<p class="lede">One dataset, four analytical steps: measure whether a spatial pattern exists, find where it concentrates, explain it with regression, then check whether the explanation changes from place to place.</p>
+
+<h2>About this project</h2>
+<p>This four-lab sequence uses North Carolina county-level Medicaid fiscal data (100 counties) to walk through the core spatial-statistics workflow. The dependent variable throughout is <strong>Medicaid expenditure per eligible capita</strong> (MAID_expOe). Each lab builds directly on the previous one's results.</p>
+<ul class="tools"><li>ArcGIS Pro</li><li>Spatial Statistics Tools</li><li>Spatial Weight Matrices (Queen, Rook, k-NN, Fixed Distance)</li><li>Global Moran's I</li><li>Local Moran's I (LISA)</li><li>OLS Regression</li><li>Geographically Weighted Regression (GWR)</li></ul>
+
+<h2>1. Is there a spatial pattern? — Spatial weights and Global Moran's I</h2>
+<figure><img src="assets/medicaid/01_morans_i.png" alt="Global Moran&#x27;s I result showing significant spatial clustering" loading="lazy"><figcaption>Global Moran's I result — the bell curve confirms statistically significant clustering (z &gt; 2.58, p &lt; 0.01). The pattern is <em>not</em> random.</figcaption></figure>
+<p>Before testing for clustering I had to define what "neighbor" means. I built three spatial weight matrices for county 55 and compared the neighbor counts: Queen contiguity (shared edges or corners) produced 7 neighbors, a 50-km fixed-distance band produced 6, and 4-nearest-neighbors (4NN) produced 4.</p>
+<p>With the weight matrices in hand I ran Global Moran's I on three disease-rate variables to test whether each was spatially autocorrelated:</p>
+<table>
+<tr><th>Variable</th><th>Moran's I</th><th>z-score</th><th>Interpretation</th></tr>
+<tr><td>Alzheimer's rate</td><td>0.306</td><td>4.88</td><td>Clustered (p &lt; 0.001)</td></tr>
+<tr><td>Cerebrovascular rate</td><td>−0.044</td><td>−0.51</td><td>Random</td></tr>
+<tr><td>Cancer rate</td><td>0.135</td><td>2.20</td><td>Weakly clustered (p &lt; 0.05)</td></tr>
+</table>
+<p>The Alzheimer's rate showed clear spatial clustering — neighboring counties tend to have similar rates. Cerebrovascular mortality was essentially random across the state. Cancer fell in between, weakly clustered at the 95% confidence level.</p>
+
+<h2>2. Where are the clusters? — LISA</h2>
+<figure><img src="assets/medicaid/02_lisa.png" alt="LISA cluster and outlier map of Medicaid expenditure per eligible capita (Rook contiguity)" loading="lazy"><figcaption>LISA cluster/outlier map (Rook contiguity). Red = High-High clusters in the northwest mountains along the Tennessee border. Blue = Low-Low clusters in central and eastern NC. Purple and pink mark spatial outliers.</figcaption></figure>
+<p>Switching to the Medicaid expenditure variable (MAID_expOe), I first confirmed it was globally autocorrelated. All four weight schemes returned significant results — Rook contiguity gave I = 0.338, z = 5.32; Queen gave I = 0.334, z = 5.36; 8NN gave I = 0.331, z = 7.44; and 15NN gave I = 0.275, z = 8.95. Spending is clearly not randomly distributed.</p>
+<p>Local Moran's I (LISA) then mapped <em>where</em> those clusters sit. The High-High cluster concentrates in the northwest mountain counties along the Tennessee border — Avery, Alleghany, Ashe, Watauga, Mitchell, and Graham — where per-capita Medicaid spending is highest and neighbors are similarly high. A Low-Low cluster spans central and eastern NC. Scattered High-Low and Low-High outliers appear between the two regions.</p>
+<p>I also compared LISA patterns for 10 independent variables against the dependent variable. Three had spatially similar patterns to MAID_expOe (Medicaid claims per eligible, white non-college rate, domestic migration), five showed opposite patterns (Black non-college rate, cancer rate, violent-crime rate, international migration, non-English speakers), and two were spatially unrelated (asthma rate, poverty rate).</p>
+
+<h2>3. What explains it? — OLS Regression</h2>
+<figure><img src="assets/medicaid/03_ols.png" alt="OLS standardized residual map showing remaining spatial pattern" loading="lazy"><figcaption>OLS standardized residuals. Yellow counties are well-predicted; darker reds and blues indicate under- and over-prediction. The spatial pattern in the residuals — concentrated misses in the north-central region — signals that a global model misses local variation.</figcaption></figure>
+<p>I started with an OLS model using all 10 independent variables. The adjusted R² was 0.332 and the Joint F-statistic was 5.92 (p &lt; 0.001), meaning the model was statistically significant but only explained about a third of the variation. Three variables were individually significant: Medicaid claims by white eligibles (+1,670), property-crime rate (−195,507), and international migration (−323,287). Multicollinearity was a concern — the maximum VIF reached 5.78.</p>
+<p>After removing correlated variables I ran a reduced model with just the three significant predictors. The adjusted R² improved slightly to 0.344 (F = 18.30, p &lt; 0.001) and VIF values dropped to roughly 1.0. The final equation:</p>
+<div class="note">MAID_expOe = 3,969.59 + 2,043.08(MaCWOeli) − 192,190.26(Property_R) − 204,431.64(Int_Migrat)</div>
+<p>However, testing the residuals with Moran's I showed they were still spatially autocorrelated (8KNN: I = 0.193, z = 4.43; Rook: I = 0.228, z = 3.64). The global model systematically over- or under-predicts in certain regions — a signal that the relationships between predictors and spending vary geographically, motivating the GWR analysis.</p>
+
+<h2>4. Does the explanation vary by place? — GWR</h2>
+<figure><img src="assets/medicaid/04_gwr.png" alt="GWR significance map for international migration coefficient" loading="lazy"><figcaption>GWR significance map for the international-migration coefficient. Dark blue counties show statistically significant local relationships — concentrated in 26 counties across the southeast coastal plain. Green counties are not significant.</figcaption></figure>
+<p>Geographically Weighted Regression allows the coefficients to vary by location. I tested three GWR models:</p>
+<table>
+<tr><th>Model</th><th>Predictor(s)</th><th>Adj. R²</th><th>Residual Moran's I</th><th>Residuals random?</th></tr>
+<tr><td>GWR 1</td><td>MaCWOeli</td><td>0.324</td><td>0.034 (p = 0.336)</td><td>Yes</td></tr>
+<tr><td>GWR 2</td><td>Int_Migrat</td><td>0.408</td><td>−0.001 (p = 0.850)</td><td>Yes</td></tr>
+<tr><td>GWR 3</td><td>Both</td><td>0.362</td><td>0.117 (p = 0.005)</td><td>No</td></tr>
+</table>
+<p>Model 2 (international migration alone) performed best — it explained 41% of the variation, and its residuals were spatially random (p = 0.850), meaning the local model captured the geographic structure that OLS missed. Counterintuitively, the two-predictor Model 3 performed worse, with residuals that were still clustered.</p>
+<p>Looking at where each predictor matters: the Medicaid claims variable (MaCWOeli) was significant in only 3 counties, all in north-central NC. International migration was significant in 26 counties, concentrated in the southeast coastal plain. The local R² maps confirmed this — the explanatory power of each variable shifts substantially across the state.</p>
+
+<h2>Takeaway</h2>
+<p>This sequence demonstrates why spatial analysis needs more than a single global statistic. Global Moran's I confirmed that Medicaid spending is clustered, LISA showed exactly where those clusters sit, OLS identified candidate explanatory variables but left spatially autocorrelated residuals, and GWR revealed that the same predictor can be highly significant in one part of the state and irrelevant in another. The models explain 30–40% of the variation — substantial but far from complete. If I were to continue, I would explore Mixed GWR (MGWR) and spatial-lag or spatial-error regression to handle the remaining structure.</p>
+<p class="note"><strong>Data:</strong> North Carolina county-level Medicaid fiscal review data (100 counties). ACS demographic, economic, and health variables. Analysis conducted in ArcGIS Pro using Spatial Statistics Tools.</p>
+
+</main>
+<footer class="site">Thomas Favreau &middot; University of Colorado Colorado Springs (UCCS), Geography &amp; Environmental Studies<br>
+Digital portfolio for GES 4070/5070 Geovisualization, Fall 2026 &middot; Instructor: Dr. Fuzhen Yin</footer>
+</body>
+</html>

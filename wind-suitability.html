@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind Energy Suitability | Thomas Favreau, GIS Portfolio</title>
+<meta name="description" content="Wind energy suitability analysis for Larimer and Weld Counties, Colorado.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Thomas Favreau &middot; GIS &amp; Geovisualization</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="bio.html">Bio</a><a href="index.html#work">Work</a></nav>
+</div></header>
+<main>
+<h1>Wind Energy Suitability: Larimer and Weld Counties, Colorado</h1>
+<p class="meta"><span>GES 3030 Lab</span><span>Spring 2026</span><span>GEO 3030 GIS</span></p>
+<p class="lede">Where along Colorado&rsquo;s northern Front Range are the best places to site wind turbines? I combined wind resource data with highway proximity, city proximity and federal land boundaries to find 90 candidate sites, all Wind Power Class 4.</p>
+
+<h2>About this project</h2>
+<p>This lab walked through a multi-criteria site suitability analysis for wind farms in Colorado. Starting from a statewide wind power classification layer, I applied three constraints: sites must be within 10 miles of a major highway, within 50 miles of one of the 19 largest cities, and not on federal land. The analysis used ArcGIS Pro&rsquo;s geoprocessing tools: buffering, dissolving, intersecting, erasing and selecting by attribute, with a final multipart-to-singlepart conversion and a dissolve to isolate individual candidate areas.</p>
+<ul class="tools"><li>ArcGIS Pro</li><li>Wind Power Classification data</li><li>Colorado highways, cities and federal lands layers</li><li>Buffer, Dissolve, Intersect, Erase, Select by Attribute</li></ul>
+
+<h2>Method</h2>
+<ol>
+<li><strong>Wind resource:</strong> Selected areas with Wind Power Class &ge; 4 (the highest class found in the final sites).</li>
+<li><strong>Highway proximity:</strong> Buffered major highways by 10 miles and dissolved the buffers into one continuous shape.</li>
+<li><strong>City proximity:</strong> Selected the 19 cities with 1990 Census population above a threshold, buffered them by 50 miles, and dissolved.</li>
+<li><strong>Intersect:</strong> Overlaid the windy areas with both buffer zones to keep only land meeting all three criteria. This yielded about 2,593 km&sup2;.</li>
+<li><strong>Erase federal lands:</strong> Removed BLM, Forest Service, Fish &amp; Wildlife, Bureau of Reclamation and DOD lands.</li>
+<li><strong>Filter by size:</strong> Converted multipart polygons to singlepart, dissolved, and kept only areas &ge; 1 km&sup2;.</li>
+</ol>
+<p>The result was <strong>90 candidate sites</strong>, all Wind Power Class 4, concentrated on the eastern slope of the Continental Divide.</p>
+
+<h2>Results</h2>
+<figure><img src="assets/wind/wind_farm_sites.png" alt="Map of prospective wind farm sites in Colorado, concentrated in Larimer and Weld Counties" loading="lazy"><figcaption>Prospective wind farm sites in Colorado. Pink polygons show areas meeting all suitability criteria. The three most promising sites are outlined in light blue. Source: as provided by instructor; projection NAD 1983.</figcaption></figure>
+<p>All but two of the 90 candidate sites are on the eastern side of the Continental Divide, concentrated in northern Colorado. The two exceptions are in the southern part of the state. After examining proximity to public lands, rivers, cities and highways, the best sites are in <strong>Larimer and Weld Counties</strong>: they have the most available space, are relatively sparsely populated, and have direct major roadway access via US-287.</p>
+<p>The recommended site in Larimer County sits on semi-hilly, arid, windswept plains. Box Elder Creek (which Google Maps calls Deadman Creek) runs along the eastern edge, and Tenmile Creek (called Dale Creek on Google Maps) along the western side. The historic town of Virginia Dale is nearby, and a portion of Roosevelt National Forest cuts into the southern edge, which could be a concern.</p>
+
+<h2>Colorado settlement context</h2>
+<p>The lab also asked about Colorado&rsquo;s broader settlement patterns. Settlement overwhelmingly followed the Front Range corridor, particularly the Denver metro area, positioned at the confluence of Cherry Creek and the South Platte River. The remainder of the state is sparsely settled: small agricultural communities on the eastern plains along river corridors, isolated mining-era mountain towns, and limited development on the western slope. This explains why the wind sites that survive all the constraints end up on the northern plains rather than in the mountains.</p>
+
+<h2>Takeaway</h2>
+<p>Multi-criteria siting is about trade-offs. Wind power is strongest at higher elevations, but those areas are largely federal land (BLM and Forest Service manage the most acreage in Colorado). The viable sites cluster where wind class, private land, highway access and city proximity all overlap &mdash; and that happens to be the same northern Front Range corridor where Colorado&rsquo;s population already concentrates.</p>
+
+</main>
+<footer class="site">Thomas Favreau &middot; University of Colorado Colorado Springs (UCCS), Geography &amp; Environmental Studies<br>
+Digital portfolio for GES 4070/5070 Geovisualization, Fall 2026 &middot; Instructor: Dr. Fuzhen Yin</footer>
+</body>
+</html>

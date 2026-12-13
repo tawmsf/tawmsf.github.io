@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applying GenAI in GeoViz | Thomas Favreau, GIS Portfolio</title>
+<meta name="description" content="A generative-AI-assisted study of vegetation reclaiming Roosevelt Roads, Puerto Rico, using NDVI and Earth Engine.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Thomas Favreau &middot; GIS &amp; Geovisualization</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="bio.html">Bio</a><a href="index.html#work">Work</a></nav>
+</div></header>
+<main>
+<h1>Applying GenAI in a Geovisualization Workflow: How Fast Did Vegetation Reclaim Roosevelt Roads?</h1>
+<p class="meta"><span>Assignment 3</span><span>November 2026, Fall semester</span><span>GES 4070/5070 Geovisualization</span></p>
+<p class="lede">How fast did vegetation reclaim Puerto Rico's former Roosevelt Roads Naval Station after its March 31, 2004 closure? My partner Enzo Knapp and I used that question to test where a generative AI assistant helps in a geospatial workflow and where a human has to check its work.</p>
+
+<div class="note"><strong>Collaboration:</strong> This was a paired project with <a href="https://sites.google.com/view/enzoknappgis/roosevelt-roads">Enzo Knapp</a>, who presents the same project on his own portfolio. We worked through the workflow together and presented the findings in a video.</div>
+
+<h2>About this project</h2>
+<p>Roosevelt Roads, in Ceiba, closed in 2004, and the surrounding land has been returning to forest since. We measured that change with NDVI (a satellite measure of greenness) from Landsat imagery. We used Claude (Sonnet 5.5) throughout, with Google Earth Engine and ArcGIS Pro for the analysis. The study boundary comes from the BTS 2004 military installations layer and covers 7,958 acres.</p>
+<ul class="tools"><li>Claude (Sonnet 5.5)</li><li>Google Earth Engine</li><li>ArcGIS Pro</li><li>Landsat 5/7/8/9</li><li>NDVI time series, 2000-2024</li></ul>
+<p><a href="https://uccs1.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=540f25bd-2b52-4e09-9ebf-b501014b24d2">Watch the project video</a> &middot; <a href="https://claude.ai/share/fab2946f-e9b2-41f0-9d55-c4c360da9aa5">Read the full AI conversation</a></p>
+<!-- If the Panopto video is viewable without a UCCS login, you can embed it:
+<iframe src="https://uccs1.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=540f25bd-2b52-4e09-9ebf-b501014b24d2" width="100%" height="480" allowfullscreen></iframe> -->
+
+<figure><img src="assets/genai/roosevelt_ndvi.gif" alt="Animated NDVI time-lapse of Roosevelt Roads, 2000-2024" loading="lazy"><figcaption>Mean NDVI across the former base, year by year (Feb&ndash;Apr median composites, Landsat 5/7/8/9). Brown is bare ground; green is dense vegetation. The base closed in 2004; most of the greening was complete by 2010.</figcaption></figure>
+<figure><img src="assets/genai/script_results-3.png" alt="Mean NDVI trend line, 2000 to 2024" loading="lazy"><figcaption>Mean NDVI rose from about 0.51 in 2000 to roughly 0.73 by 2020, with most of the increase arriving by 2010. The 2015 dip appeared in the all-sensor run; a Landsat-8-only correction smoothed it.</figcaption></figure>
+<figure><img src="assets/genai/script_results-4.png" alt="Mean NDVI by 2000 baseline NDVI class" loading="lazy"><figcaption>Pixels that started with the lowest NDVI in 2000 (runways, parking areas) showed the largest absolute gains. Already-green areas had less room to rise because NDVI saturates near 1.0.</figcaption></figure>
+
+<h2>The workflow we tested</h2>
+<ol>
+<li><strong>Requirements and context:</strong> Claude briefed us on the base's history, climate and soils, and flagged confounds such as hurricanes and mangroves versus managed grass.</li>
+<li><strong>Data preparation:</strong> a Landsat scene search and the study boundary.</li>
+<li><strong>Analysis:</strong> Earth Engine NDVI scripts, growing from a single 1999 scene to a February-April time series for 2000-2024.</li>
+<li><strong>Creation:</strong> a change map, results by baseline class and land cover, and a Landsat 7 versus 8 comparison.</li>
+<li><strong>Evaluation:</strong> checking Claude's claims against sources.</li>
+</ol>
+
+<h2>What we found</h2>
+<ul>
+<li>Mean NDVI rose by about 0.22 from 2000 to 2024, and about 83% of pixels gained more than 0.1.</li>
+<li>Most of the increase came by 2010 and has been roughly flat since.</li>
+<li>A small dip in 2015 is unexplained. Our drought hypothesis did not hold up against the US Drought Monitor.</li>
+</ul>
+<p><strong>Caveats:</strong> low-greenness pixels rise more by chance, the land-cover map is from 2021, NDVI saturates at high values, and Landsat 5/7 and 8/9 are different satellites.</p>
+
+<h2>Where Claude helped, and where it needed checking</h2>
+<div class="pair">
+<div><h3>Helped</h3><ul><li>Wrote working Earth Engine code quickly.</li><li>Explained methods and flagged confounds.</li></ul></div>
+<div><h3>Needed checking</h3><ul><li>Got dates and facts wrong, such as the Sentinel-2 start date and a Landsat 5 guess.</li><li>Offered a too-neat single-cause explanation for the 2015 dip.</li><li>Tool friction, such as sign-in errors and copied script text losing characters, cost time.</li></ul></div>
+</div>
+<p>The main lesson was that every AI claim needs human verification and a record of where it came from, so small errors don't compound.</p>
+
+<h2>City and Self: a parallel lens</h2>
+<p>I explored Roosevelt Roads from a second angle in HUM 3990 (<em>Cities: Stories, Images, and Places</em>), where I framed the base not as a military installation but as a planned city&mdash;one the Navy built, sustained, and dissolved. That project traced three movements: the place that produced a childhood, the two decades of stalled redevelopment after the 2004 closure, and the abrupt 2025&ndash;26 military reactivation that no one had planned for. Where the NDVI study asks <em>how fast</em> the land recovered, the humanities project asks <em>what recovery means</em> when the institution that created the community can withdraw it overnight.</p>
+
+<h2>Correction to the video</h2>
+<p>In the video I said the base closed administratively on January 1, 2004. That is incorrect: Roosevelt Roads officially closed on March 31, 2004. Beginning in January 2003, Navy officials cited the base's operating expense and loss of mission as reasons for closure, which is the likely source of my error.</p>
+<p>The 1999 death mentioned in the video was that of David Sanes Rodríguez, a civilian security contractor killed by an errant training bomb dropped by a U.S. Marine Corps aircraft at a bombing range on nearby Vieques. The event sparked mass protests in Puerto Rico, and the Vieques range closed permanently in 2001. Admiral Robert J. Natter later called the event the beginning of the end for Roosevelt Roads.</p>
+
+</main>
+<footer class="site">Thomas Favreau &middot; University of Colorado Colorado Springs (UCCS), Geography &amp; Environmental Studies<br>
+Digital portfolio for GES 4070/5070 Geovisualization, Fall 2026 &middot; Instructor: Dr. Fuzhen Yin</footer>
+</body>
+</html>

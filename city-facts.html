@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Facts: Firestone vs. Pueblo | Thomas Favreau, GIS Portfolio</title>
+<meta name="description" content="Comparing a high-growth and a slow-growth Colorado city with ACS data in R.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Thomas Favreau &middot; GIS &amp; Geovisualization</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="bio.html">Bio</a><a href="index.html#work">Work</a></nav>
+</div></header>
+<main>
+<h1>City Facts: Growth, Education, Race and Commuting in Firestone and Pueblo, Colorado</h1>
+<p class="meta"><span>Assignment 2</span><span>September 2026, Fall semester</span><span>GES 4070/5070 Geovisualization</span></p>
+<p class="lede">Firestone and Pueblo sit at opposite ends of Colorado's growth spectrum. One is a small Front Range town that grew 65.5% in a decade; the other is a much larger southern city that grew 3.6%. I compared them on four measures to see how different they are beyond the growth rate.</p>
+
+<h2>About this project</h2>
+<p>The assignment asked for one high-growth city (at least 10% population change from 2014 to 2024) and one slow-growth city (under 5%). I picked <strong>Firestone</strong>, a town in Weld County along the northern Front Range, and <strong>Pueblo</strong>, an established regional city in southern Colorado. I downloaded American Community Survey (ACS) 5-Year Estimates from data.census.gov, cleaned them into one CSV per topic, and charted them in R with ggplot2. For this portfolio I redrew the charts with direct labels and horizontal bars so every category is readable.</p>
+<ul class="tools"><li>R</li><li>ggplot2</li><li>ACS 5-Year Estimates (S0101, S1501, B02001, S0801)</li><li>data.census.gov</li></ul>
+
+<h2>1. Population growth, 2014-2024</h2>
+<p>Pueblo has roughly ten times Firestone's population, so raw counts would flatten Firestone's line. Instead, each city is indexed to its own 2014 population (= 100). Both lines start together, but that does not mean the cities were equal in size.</p>
+<figure><img src="assets/city-facts/01_population_trend.png" alt="Line chart of population index for Firestone and Pueblo, 2014 to 2024" loading="lazy"><figcaption>Population index, 2014 = 100 for each city. Firestone grew from 10,908 to 18,049 residents (+65.5%); Pueblo from 107,706 to 111,561 (+3.6%).</figcaption></figure>
+<p>Firestone climbed steadily to 14,033 in 2019, dipped to 13,165 in 2020, then jumped to 15,949 in 2021 and kept rising. That dip and rebound likely reflects pandemic-era disruption to migration and household formation. Pueblo's line is far flatter, with a plateau near 111,500 after 2020. Firestone added about 7,100 residents to a base under 11,000; Pueblo added about 3,900 to a base more than ten times larger.</p>
+
+<h2>2. Educational attainment (adults 25 and older)</h2>
+<figure><img src="assets/city-facts/02_education.png" alt="Grouped bar chart of educational attainment in Firestone and Pueblo" loading="lazy"><figcaption>Educational attainment for adults 25 and older, 2020-2024 ACS 5-Year Estimates.</figcaption></figure>
+<p>Firestone's adults are more likely to hold a four-year degree: 37.8% have a bachelor's degree or higher (25.7% bachelor's, 12.2% graduate or professional), compared with 23.7% in Pueblo (15.2% and 8.5%). At the other end, 31.8% of Pueblo adults stopped at a high school diploma, versus 17.2% in Firestone. Firestone's profile fits a growing bedroom community for professionals working in the Denver-Boulder area, while Pueblo's reflects a longer-established, more industrial economy.</p>
+
+<h2>3. Racial composition</h2>
+<figure><img src="assets/city-facts/03_race.png" alt="Grouped bar chart of racial composition in Firestone and Pueblo" loading="lazy"><figcaption>Racial composition using Census race-alone categories, 2020-2024 ACS 5-Year Estimates. Hispanic or Latino origin is a separate Census question and is not shown here.</figcaption></figure>
+<p>Both cities are majority White alone (70.3% in Firestone, 66.0% in Pueblo). Pueblo has higher shares of "Some Other Race" (11.2% vs. 8.4%) and "Two or More Races" (17.0% vs. 14.1%), which likely reflects its large Hispanic and Latino population, since that is measured separately from race. Firestone has a larger Asian alone share (4.9% vs. 1.2%).</p>
+
+<h2>4. Commuting</h2>
+<figure><img src="assets/city-facts/04_commute.png" alt="Grouped bar chart of commute time to work in Firestone and Pueblo" loading="lazy"><figcaption>Commute time to work for workers, 2020-2024 ACS 5-Year Estimates.</figcaption></figure>
+<p>The commute patterns nearly mirror each other. In Pueblo, 68.4% of workers travel under 20 minutes and only 4.8% travel an hour or more, which suggests a largely self-contained local labor market. In Firestone, just 27.9% commute under 20 minutes, 34.3% commute 30 to 44 minutes, and 11.9% commute 60 minutes or more. That fits a fast-growing town whose residents work elsewhere along the I-25 corridor, such as Longmont, Boulder, Fort Collins or Denver.</p>
+
+<h2>Takeaway</h2>
+<p>Growth rate alone doesn't describe a community. Firestone is a young, fast-growing, well-educated commuter town where residential growth is outpacing the local job base. Pueblo is a stable regional center with shorter commutes, lower degree attainment and a somewhat more diverse population. The two cities differ as much in who lives there and how they get to work as in how fast they are growing.</p>
+<p class="meta">Data: U.S. Census Bureau, American Community Survey 5-Year Estimates via data.census.gov. Population: S0101 (2014-2024). Education: S1501, race: B02001 and commuting: S0801 (2020-2024).</p>
+
+</main>
+<footer class="site">Thomas Favreau &middot; University of Colorado Colorado Springs (UCCS), Geography &amp; Environmental Studies<br>
+Digital portfolio for GES 4070/5070 Geovisualization, Fall 2026 &middot; Instructor: Dr. Fuzhen Yin</footer>
+</body>
+</html>

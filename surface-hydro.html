@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface Hydrology: Trout Creek-West Creek | Thomas Favreau, GIS Portfolio</title>
+<meta name="description" content="DEM-based hydrologic analysis of the Trout Creek-West Creek watershed in Colorado.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Thomas Favreau &middot; GIS &amp; Geovisualization</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="bio.html">Bio</a><a href="index.html#work">Work</a></nav>
+</div></header>
+<main>
+<h1>Surface Hydrologic Analysis: Trout Creek&ndash;West Creek Watershed</h1>
+<p class="meta"><span>GEO 3030 Lab</span><span>Spring 2026</span><span>GEO 3030 GIS</span></p>
+<p class="lede">Starting from a bare elevation grid, I derived a complete drainage network: flow direction, flow accumulation, streams and watershed boundaries for the Trout Creek&ndash;West Creek watershed in Colorado.</p>
+
+<h2>About this project</h2>
+<p>This lab used ArcGIS Pro&rsquo;s Spatial Analyst hydrology tools to build a hydrologic model from a 30-meter USGS National Elevation Dataset (NED) DEM. The workflow moves from raw terrain through flow routing to delineated streams and sub-watersheds, illustrating how GIS can reconstruct drainage patterns from topography alone.</p>
+<ul class="tools"><li>ArcGIS Pro</li><li>Spatial Analyst (Hydrology toolset)</li><li>USGS NED 30-m DEM</li><li>NRCS watershed boundary</li></ul>
+
+<h2>Method</h2>
+<ol>
+<li><strong>Fill sinks:</strong> Removed small depressions in the DEM that would trap water and break flow continuity. The Z-limit option can preserve real surface depressions while removing artifacts.</li>
+<li><strong>Flow direction:</strong> Calculated the steepest downslope neighbor for every cell, producing a grid showing which way water would flow from each point.</li>
+<li><strong>Flow accumulation:</strong> Counted the cumulative number of upstream cells draining into each cell. High values trace the drainage network; the highest values mark main channels.</li>
+<li><strong>Stream definition:</strong> Applied a threshold of 899 pixels (approximately 200 acres) to define stream cells. This produced <strong>431 unique stream segments</strong>.</li>
+<li><strong>Stream ordering:</strong> Assigned Strahler stream orders. First-order streams had the most pixels (7,931), as expected for headwater channels.</li>
+<li><strong>Watershed delineation:</strong> Delineated <strong>515 unique sub-watersheds</strong>, each draining to a stream junction or outlet.</li>
+</ol>
+
+<h2>Results</h2>
+<figure><img src="assets/hydro/watershed_map.jpg" alt="Map of the Trout Creek-West Creek watershed showing streams and watershed boundary over a hillshade DEM" loading="lazy"><figcaption>Surface hydrologic analysis of the Trout Creek&ndash;West Creek watershed. Streams derived from flow accumulation are shown in blue over the DEM hillshade. Source: USGS NED 30-m; NRCS. By Thomas Favreau.</figcaption></figure>
+<p>The derived stream network closely follows the valleys visible in the hillshade, with the main channel running roughly north-south through the center of the watershed. Higher-order streams converge in the lower (southern) portion of the basin where the terrain flattens.</p>
+
+<h2>Key concepts</h2>
+<ul>
+<li><strong>Why fill first:</strong> Unfilled sinks trap water in the model, creating dead ends that prevent continuous flow routing.</li>
+<li><strong>Flow direction vs. accumulation:</strong> Direction says where each cell&rsquo;s water goes; accumulation says how much upstream area drains through it. Together they define the network.</li>
+<li><strong>Assumptions:</strong> The model assumes uniform runoff (every acre contributes equally regardless of land cover or soil), topographic control only (no pipes or ditches), uniform precipitation, and steady-state conditions. Real discharge depends on many variables this model omits.</li>
+</ul>
+
+<h2>Takeaway</h2>
+<p>A single elevation grid contains enough information to reconstruct an entire drainage network. The lab demonstrated that GIS hydrology tools can approximate real-world stream channels, but the model is only as good as the DEM resolution and the assumptions behind it. Land cover, soil infiltration, and precipitation variability all affect actual discharge and are not captured here.</p>
+<p class="meta">Data: USGS National Elevation Dataset (NED), 30-meter resolution; NRCS (Natural Resources Conservation Service).</p>
+
+</main>
+<footer class="site">Thomas Favreau &middot; University of Colorado Colorado Springs (UCCS), Geography &amp; Environmental Studies<br>
+Digital portfolio for GES 4070/5070 Geovisualization, Fall 2026 &middot; Instructor: Dr. Fuzhen Yin</footer>
+</body>
+</html>

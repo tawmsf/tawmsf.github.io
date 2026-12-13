@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Injury Crash Clusters and Emergency Response | Thomas Favreau, GIS Portfolio</title>
+<meta name="description" content="HDBSCAN clustering and emergency drive-time coverage of injury crashes in Colorado Springs, 2025.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Thomas Favreau &middot; GIS &amp; Geovisualization</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="bio.html">Bio</a><a href="index.html#work">Work</a></nav>
+</div></header>
+<main>
+<h1>Injury Crash Clusters and Emergency Response Coverage in Colorado Springs, 2025</h1>
+<p class="meta"><span>GES 4080 Final Project</span><span>Fall 2026</span><span>GES 4080 Spatial Analysis and Modeling</span></p>
+<p class="lede">Where do injury crashes concentrate in Colorado Springs, and can emergency responders reach those clusters quickly? This project follows up my <a href="poster.html">GES 4070 crash poster</a>: the poster showed where crashes happen, this project asks whether help can get there.</p>
+<div class="note"><strong>Presented at Mountain Lion Research Day</strong>, UCCS, December 11, 2026. Visitors who expected a dry traffic study walked away surprised by the topic&rsquo;s depth, and the poster sparked discussion about the design of newer interchange types such as I-25/Fillmore and Powers/Research.</div>
+
+<h2>About this project</h2>
+<p>My GES 4070 poster mapped 2025 injury crashes from CSPD records and compared them by tract, hour and weekday. That project showed where and when crashes happened, but it stopped at description. This project extends it in two steps: first, density-based clustering (HDBSCAN) to find stable concentrations, and second, network analysis to measure drive-time coverage from fire stations and hospital emergency rooms to those clusters.</p>
+<ul class="tools"><li>ArcGIS Pro</li><li>Network Analyst (service areas, closest facility)</li><li>HDBSCAN density-based clustering</li><li>CSPD Crash Data (2025)</li><li>Census TIGER/Line 2023 roads</li><li>CSFD station list (25 stations)</li><li>CDPHE Health Facilities (6 adult ERs)</li></ul>
+<p><a href="https://github.com/tawmsf/GES4070-Project1-2025injuriousCrashesCoSprings/tree/main/ges4080-final-project">Code and data on GitHub</a></p>
+<figure><img src="assets/crash/poster_full-1.png" alt="Full poster: Injury Crash Clusters and Emergency Response Coverage in Colorado Springs, 2025" loading="lazy"><figcaption>The final poster, presented at Mountain Lion Research Day. Click to enlarge.</figcaption></figure>
+
+<h2>1. Finding the clusters</h2>
+<p>Starting from the same 1,038 mapped injury crashes, I ran HDBSCAN at minimum cluster sizes of 10, 15 and 25 to make sure the clusters are not an artifact of one setting. At min 15, 14 clusters emerged holding 523 crashes (641 injured people); the remaining 515 crashes are noise. The largest cluster, downtown, has 155 crashes. The other 13 range from 16 to 76.</p>
+<figure><img src="assets/crash/fig_clusters.png" alt="HDBSCAN cluster map showing 14 numbered crash clusters in Colorado Springs" loading="lazy"><figcaption>Reported injury crashes, 2025. HDBSCAN at minimum cluster size 15 identifies 14 numbered clusters (523 crashes) and 515 unclustered.</figcaption></figure>
+
+<h2>2. Fire station coverage</h2>
+<p>I built a drive-time road network from TIGER 2023 roads with assumed speeds by road class (primary 55 mph, secondary 40, local 25, etc.) and generated 4-, 6- and 8-minute service areas from the 25 Colorado Springs Fire Department stations.</p>
+<p>Fire coverage is strong: 91% of the 523 clustered crashes fall within 4 minutes, and every one of them within 6. Only the Powers &amp; Fountain cluster (cluster 8) has its center more than 4 minutes from a fire station (4.1 min). With speeds scaled 20% down, 4-minute coverage still holds at about 76%.</p>
+<figure><img src="assets/crash/fig_fire_sa.png" alt="Fire station drive-time service areas overlaid on the 523 clustered crashes" loading="lazy"><figcaption>Drive time from the nearest of 25 fire stations. All 523 clustered crashes fall within 6 minutes.</figcaption></figure>
+
+<h2>3. Hospital ER coverage</h2>
+<p>The same network analysis against 6 adult hospital ERs (UCHealth Memorial Central, Penrose, UCHealth Memorial North, St. Francis, UCHealth Grandview and St. Francis &ndash; Interquest) tells a different story. Only 35% of clustered crashes are within 4 minutes of an ER, 51% within 6 and 79% within 8. Three east and southeast clusters&mdash;Powers &amp; Constitution (cluster 4, 8.6 min), Powers &amp; Fountain (cluster 8, 9.6 min) and Academy &amp; Austin Bluffs (cluster 9, 10.9 min)&mdash;are more than 8 minutes away.</p>
+<figure><img src="assets/crash/fig_ed_sa.png" alt="Hospital ER drive-time service areas showing large gaps on the east side" loading="lazy"><figcaption>Drive time from the nearest of 6 adult hospital ERs. Large parts of the east side lie beyond 8 minutes.</figcaption></figure>
+
+<h2>4. Coverage curves and per-cluster drive times</h2>
+<div class="pair">
+<figure><img src="assets/crash/fig_coverage_curve.png" alt="Coverage curve showing the share of clustered crashes reached at each drive-time cutoff" loading="lazy"><figcaption>Share of the 523 clustered crashes within each drive time. Fire stations pull ahead immediately and reach 100% at 6 minutes; hospital ERs do not reach 100% until 12 minutes.</figcaption></figure>
+<figure><img src="assets/crash/fig_cluster_drive_times.png" alt="Horizontal bar chart of drive time from each cluster center to the nearest fire station and hospital ER" loading="lazy"><figcaption>Drive time from each cluster center to the nearest facility. Downtown (11, 155 crashes) is the largest cluster. Powers &amp; Fountain (8) is the only center over 4 minutes from a fire station.</figcaption></figure>
+</div>
+<table>
+<tr><th>Reached by</th><th>4 min</th><th>6 min</th><th>8 min</th></tr>
+<tr><td>Fire stations (25)</td><td>91%</td><td>100%</td><td>100%</td></tr>
+<tr><td>Hospital ERs (6)</td><td>35%</td><td>51%</td><td>79%</td></tr>
+</table>
+
+<h2>5. Sensitivity and intersections</h2>
+<p><strong>Speed sensitivity:</strong> with assumed speeds scaled 20% up and down, fire coverage within 4 minutes ranges from about 76% to 98% and ER coverage within 8 minutes swings from about 57% to 90%. Fire coverage is robust; hospital ER coverage is not.</p>
+<p><strong>Intersections:</strong> clustered crashes sit only slightly closer to road intersections than unclustered ones (mean 10 m vs. 18 m, Welch p &asymp; 0.0006, skewed data). The association is weak, and crash coordinates appear to be placed at or near intersections in the source data, so intersection proximity alone does not explain the clusters.</p>
+
+<h2>Takeaway and limits</h2>
+<p>Fire stations reach all 523 clustered crashes within 6 minutes. The gap is hospital ER access: only 51% are within 6 minutes, and the three clusters on the east and southeast side are more than 8 minutes away. These are the same corridors&mdash;Powers Boulevard and Academy Boulevard&mdash;that generated discussion at Mountain Lion Research Day about interchange designs and traffic patterns.</p>
+<p><strong>Limits:</strong> drive times use assumed speeds by road class with no traffic, no dispatch or turnout time, and two-way roads only. Sensitivity covers uniform speed changes (20% up and down); uneven changes by road class are not tested. TIGER has no one-way streets or turn restrictions. Station 24 (New Life Dr) opened in September 2025. Counts describe reported crashes, not individual driving risk.</p>
+<p class="meta">Data: Colorado Springs Police Department Crash Data (policedata.coloradosprings.gov, 2025 records); U.S. Census Bureau TIGER/Line 2023 El Paso County roads; fire stations from the Colorado Springs Fire Department station list; hospitals from the CDPHE Health Facilities dataset, with ER entrance locations placed by the author using Google Maps. Network and analysis in NAD83 / UTM 13N.</p>
+
+</main>
+<footer class="site">Thomas Favreau &middot; University of Colorado Colorado Springs (UCCS), Geography &amp; Environmental Studies<br>
+Digital portfolio for GES 4070/5070 Geovisualization, Fall 2026 &middot; Instructor: Dr. Fuzhen Yin</footer>
+</body>
+</html>

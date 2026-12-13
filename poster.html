@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoViz Poster: Injury Crashes | Thomas Favreau, GIS Portfolio</title>
+<meta name="description" content="GeoViz poster on 2025 injury crashes in Colorado Springs, built in R.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Thomas Favreau &middot; GIS &amp; Geovisualization</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="bio.html">Bio</a><a href="index.html#work">Work</a></nav>
+</div></header>
+<main>
+<h1>Beyond the Dots: Where and When Injury Crashes Happen in Colorado Springs</h1>
+<p class="meta"><span>Project 1: GeoViz Poster</span><span>October 2026, Fall semester</span><span>GES 4070/5070 Geovisualization</span></p>
+<p class="lede">Where and when are people getting hurt on Colorado Springs roads, and does the picture change when crashes are compared with how many people live in each neighborhood?</p>
+
+<h2>About this project</h2>
+<p>I mapped reported 2025 injury crashes from Colorado Springs Police Department records and asked three questions: where were they concentrated, when did they occur, and does the pattern hold when counts are standardized by census-tract population. The full poster was built in R and presented to the class on October 21, 2026. Below, I broke it into the steps of the story.</p>
+<ul class="tools"><li>R</li><li>sf</li><li>dplyr</li><li>ggplot2</li><li>CSPD Crash Data (2025)</li><li>Census TIGER/Line 2024 tracts</li><li>ACS 2020-2024, table B01003</li></ul>
+<p><a href="https://github.com/tawmsf/GES4070-Project1-2025injuriousCrashesCoSprings">View the code and data on GitHub</a></p>
+<figure><img src="assets/poster/poster_full.jpg" alt="The complete GeoViz poster" loading="lazy"><figcaption>The complete poster. Scroll down for each part in detail.</figcaption></figure>
+
+<h2>1. From raw records to a mapped study set</h2>
+<p>The source file held 1,276 injury crashes. I dropped 210 with no coordinates and 28 outside the city limits, leaving <strong>1,038 crashes</strong> to analyze. Each crash is counted once.</p>
+<table><tr><th>Source records</th><th>No coordinates</th><th>Outside city limits</th><th>Mapped for analysis</th></tr><tr><td>1,276</td><td>-210</td><td>-28</td><td><strong>1,038</strong></td></tr></table>
+
+<h2>2. Where crashes happen</h2>
+<p>About 9 in 10 crashes are logged at street intersections. Academy, Powers, Nevada and Union appear most often.</p>
+<figure><img src="assets/poster/03_crash_points.jpg" alt="Map of 1,038 injury crash points in Colorado Springs" loading="lazy"><figcaption>Reported injury crashes, 2025 (n = 1,038). One dot per crash; overlapping points can hide each other.</figcaption></figure>
+<figure><img src="assets/poster/04_tract_counts.jpg" alt="Map of injury crash counts by census tract shown as proportional circles" loading="lazy"><figcaption>Injury crashes summed by census tract. Circle area shows count. Counts are not crash risk.</figcaption></figure>
+
+<h2>3. When crashes happen</h2>
+<p>Crashes peak at 15:00 (92) and 16:00 (91) and are lowest in the early-morning hours. Friday is highest at 180, but weekday counts only range from 130 to 180.</p>
+<figure><img src="assets/poster/05_by_hour.jpg" alt="Bar chart of injury crashes by hour of day" loading="lazy"><figcaption>Injury crashes by recorded hour. Counts, not risk; time zone not verified.</figcaption></figure>
+<figure><img src="assets/poster/06_by_weekday.jpg" alt="Bar chart of injury crashes by weekday" loading="lazy"><figcaption>Injury crashes by weekday. Not adjusted for traffic volume.</figcaption></figure>
+
+<h2>4. Does the pattern hold per resident?</h2>
+<p>Raw counts partly reflect where people live and drive, so I divided tract counts by ACS population. Only tracts fully inside the city get a rate, because population is never split by area share. That covers 85 interior tracts and 761 of the 1,038 crashes.</p>
+<div class="pair">
+<figure><img src="assets/poster/02_interior_tracts.jpg" alt="Map showing which census tracts received a rate" loading="lazy"><figcaption>Which tracts get a rate? Green tracts are inside the city; gray tracts are partial or unavailable and excluded.</figcaption></figure>
+<figure><img src="assets/poster/07_per_1000.jpg" alt="Choropleth of injury crashes per 1,000 residents by census tract" loading="lazy"><figcaption>Injury crashes per 1,000 residents. Hatched gray = no rate calculated.</figcaption></figure>
+</div>
+<p>Per resident, the story barely changes. Tract rank by count and by rate agree closely (rank correlation 0.88), and two tracts exceed 10 crashes per 1,000 residents.</p>
+
+<h2>Conclusion and limits</h2>
+<p>Injury crashes cluster in time (afternoons) and along major arterials, and per-resident rates mostly echo the counts. Neither view measures driving risk, since busy commercial or highway tracts can show high rates with few residents. Traffic volume is the missing piece, which is where my <a href="crash-response.html">GES 4080 final project</a> picks up.</p>
+<p>Limits: 210 injury crashes (16%) lack coordinates, 277 fall in tracts left out of the rate map, tract lines often follow roads, and ACS values are estimates.</p>
+<p class="meta">Data: Colorado Springs Police Department Crash Data (policedata.coloradosprings.gov, 2025 records, downloaded 9/29/2026); U.S. Census Bureau TIGER/Line 2024 tracts and 2025 places; ACS 2020-2024 5-year, table B01003. Maps in NAD83 / UTM 13N.</p>
+
+</main>
+<footer class="site">Thomas Favreau &middot; University of Colorado Colorado Springs (UCCS), Geography &amp; Environmental Studies<br>
+Digital portfolio for GES 4070/5070 Geovisualization, Fall 2026 &middot; Instructor: Dr. Fuzhen Yin</footer>
+</body>
+</html>
